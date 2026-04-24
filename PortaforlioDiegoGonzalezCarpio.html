@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diego González Carpio — Dev</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+:root{
+  --bg:#05050a;--bg2:#0b0b14;--bg3:#111120;--bg4:#181828;
+  --text:#eceaf4;--muted:#4e4c68;--dim:#8c8aaa;
+  --border:rgba(255,255,255,0.05);--bh:rgba(139,120,255,0.25);
+  --purple:#9b87ff;--pdark:#5e3de8;--ppure:#7c5cfc;
+  --cyan:#22d3ee;--green:#4ade80;
+}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-weight:300;overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--pdark);border-radius:2px;}
+
+/* cursor */
+.cur{position:fixed;width:4px;height:4px;border-radius:50%;background:var(--purple);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+.cur-r{position:fixed;width:28px;height:28px;border:1px solid rgba(155,135,255,0.3);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .1s,top .1s,width .3s,height .3s,border-color .3s;}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 3.5rem;transition:all .4s;}
+nav.sc{background:rgba(5,5,10,.9);backdrop-filter:blur(20px);padding:.9rem 3.5rem;border-bottom:1px solid var(--border);}
+.logo{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.15em;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:7px;}
+.logo-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 6px var(--green);}50%{opacity:.3;box-shadow:none;}}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--purple);}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:2rem;padding:5rem 3.5rem 3rem;position:relative;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;}
+.b1{width:600px;height:600px;top:-20%;left:-15%;background:radial-gradient(circle,rgba(94,61,232,.13),transparent 70%);}
+.b2{width:450px;height:450px;bottom:-10%;right:5%;background:radial-gradient(circle,rgba(34,211,238,.08),transparent 70%);}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 0%,transparent 100%);pointer-events:none;}
+
+.htxt{position:relative;z-index:1;}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:.4rem 1rem;background:rgba(74,222,128,.07);border:1px solid rgba(74,222,128,.2);border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:1.8rem;opacity:0;animation:fU .7s .3s forwards;}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex-shrink:0;}
+.hname{font-family:'Syne',sans-serif;font-size:clamp(2.6rem,4vw,5rem);font-weight:800;line-height:1.03;letter-spacing:-.025em;margin-bottom:1.2rem;opacity:0;animation:fU .9s .5s forwards;}
+.hname .n2{color:var(--purple);display:block;}
+.hname .n3{-webkit-text-stroke:1px rgba(155,135,255,.3);color:transparent;display:block;}
+.htitle{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;opacity:0;animation:fU .7s .65s forwards;}
+.hsub{font-size:.95rem;color:var(--dim);line-height:1.9;max-width:420px;margin-bottom:2.5rem;opacity:0;animation:fU .9s .75s forwards;}
+.hbtns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fU .9s .9s forwards;}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.6rem;font-family:'JetBrains Mono',monospace;font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;border-radius:6px;transition:all .25s;}
+.btn-p{background:var(--ppure);color:#fff;}
+.btn-p:hover{background:var(--purple);transform:translateY(-2px);box-shadow:0 10px 35px rgba(124,92,252,.4);}
+.btn-g{background:transparent;color:var(--dim);border:1px solid var(--border);}
+.btn-g:hover{border-color:rgba(155,135,255,.3);color:var(--text);}
+
+/* ── KEYBOARD ── */
+.kb-side{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1.4rem;opacity:0;animation:fI 1.2s .7s forwards;}
+.kb-info{height:72px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+.kb-name{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:700;transition:color .25s;min-height:1.6rem;}
+.kb-sub{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--muted);transition:color .25s;}
+.kb-bar{width:100px;height:1px;background:var(--bg4);margin-top:5px;overflow:hidden;}
+.kb-fill{height:1px;width:0;transition:width .55s ease,background .3s;}
+
+.kb-scene{perspective:900px;perspective-origin:50% 10%;}
+.keyboard{display:flex;flex-direction:column;gap:6px;padding:13px 15px 17px;background:var(--bg2);border:1px solid rgba(255,255,255,.06);border-radius:14px;box-shadow:0 35px 90px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.03);transform:rotateX(25deg) rotateZ(-1.5deg);animation:kbFloat 5.5s ease-in-out infinite;transform-style:preserve-3d;}
+@keyframes kbFloat{0%,100%{transform:rotateX(25deg) rotateZ(-1.5deg) translateY(0);}50%{transform:rotateX(25deg) rotateZ(-1.5deg) translateY(-8px);}}
+.kb-row{display:flex;gap:6px;}
+.kb-row-2{padding-left:18px;}
+.kb-row-3{padding-left:10px;}
+
+.key{position:relative;width:78px;height:78px;cursor:pointer;flex-shrink:0;--kc:#555;}
+.key.wide{width:180px;}
+.key.med{width:100px;}
+.key-cap{position:absolute;inset:0;background:var(--bg3);border:1px solid rgba(255,255,255,.07);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;z-index:2;transition:border-color .25s,box-shadow .25s,background .2s,transform .12s;}
+.key:hover .key-cap{border-color:var(--kc);box-shadow:0 0 30px color-mix(in srgb,var(--kc) 45%,transparent),inset 0 0 20px color-mix(in srgb,var(--kc) 6%,transparent);background:color-mix(in srgb,var(--kc) 7%,var(--bg3));transform:translateY(5px);}
+.key-abbr{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;color:var(--kc);transition:transform .25s;line-height:1;}
+.key:hover .key-abbr{transform:scale(1.1);}
+.key-lbl{font-family:'JetBrains Mono',monospace;font-size:.46rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);}
+.key.wide .key-abbr{font-size:.68rem;color:var(--dim);letter-spacing:.08em;}
+.key-side{position:absolute;bottom:-7px;left:3px;right:3px;height:7px;background:color-mix(in srgb,var(--kc) 10%,#000);border-radius:0 0 8px 8px;z-index:1;transition:height .12s;}
+.key:hover .key-side{height:2px;}
+.key-side-r{position:absolute;right:-4px;top:3px;bottom:3px;width:4px;background:color-mix(in srgb,var(--kc) 7%,#020202);border-radius:0 5px 5px 0;z-index:1;}
+.key{opacity:0;transform:translateY(15px);animation:kI .45s ease forwards;}
+@keyframes kI{to{opacity:1;transform:translateY(0);}}
+
+/* ── SECTIONS ── */
+.section{padding:7rem 3.5rem;}
+.s-hdr{display:flex;align-items:center;gap:1rem;margin-bottom:4rem;}
+.s-num{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.1em;color:var(--purple);}
+.s-title{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,3vw,2.5rem);font-weight:700;}
+.s-line{flex:1;height:1px;background:var(--border);}
+
+/* ── EXPERIENCE ── */
+.exp-list{display:flex;flex-direction:column;gap:0;}
+.exp-item{display:grid;grid-template-columns:200px 1fr;gap:2rem;padding:2.5rem 0;border-bottom:1px solid var(--border);position:relative;}
+.exp-item::before{content:'';position:absolute;left:190px;top:2.5rem;bottom:0;width:1px;background:var(--border);}
+.exp-item::after{content:'';position:absolute;left:185px;top:2.8rem;width:11px;height:11px;border-radius:50%;background:var(--bg3);border:1px solid var(--purple);}
+.exp-meta{padding-right:2rem;}
+.exp-period{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);margin-bottom:.5rem;}
+.exp-company{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:600;color:var(--dim);line-height:1.4;}
+.exp-body{}
+.exp-role{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:.75rem;}
+.exp-desc{color:var(--dim);font-size:.9rem;line-height:1.8;margin-bottom:1rem;}
+.exp-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.etag{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.07em;padding:.22rem .65rem;background:rgba(155,135,255,.08);border:1px solid rgba(155,135,255,.18);border-radius:100px;color:var(--purple);}
+
+/* ── PROJECTS ── */
+.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.5rem;}
+.proj{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .3s,transform .3s;}
+.proj:hover{border-color:var(--bh);transform:translateY(-4px);}
+.proj-img{height:140px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.proj-img svg{position:relative;z-index:1;}
+.proj-body{padding:1.5rem;}
+.proj-num{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.1em;color:var(--purple);margin-bottom:.6rem;}
+.proj-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:.6rem;}
+.proj-desc{font-size:.88rem;color:var(--dim);line-height:1.75;margin-bottom:1.2rem;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.2rem;}
+.ptag{font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.07em;padding:.2rem .6rem;background:rgba(124,92,252,.09);border:1px solid rgba(124,92,252,.2);border-radius:100px;color:var(--purple);}
+.proj-link{display:inline-flex;align-items:center;gap:.4rem;font-family:'JetBrains Mono',monospace;font-size:.63rem;letter-spacing:.08em;color:var(--muted);text-decoration:none;transition:color .3s;}
+.proj-link:hover{color:var(--purple);}
+.proj-link span{transition:transform .3s;}
+.proj-link:hover span{transform:translate(3px,-3px);}
+
+/* ── CONTACT ── */
+.contact-box{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:4rem;text-align:center;max-width:600px;margin:0 auto;position:relative;overflow:hidden;}
+.contact-box::before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,252,.1),transparent 70%);pointer-events:none;}
+.contact-box h3{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:700;margin-bottom:.8rem;}
+.contact-box p{color:var(--dim);line-height:1.8;margin-bottom:2rem;font-size:.95rem;}
+.contact-email{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:.05em;color:var(--purple);text-decoration:none;border-bottom:1px solid rgba(155,135,255,.3);padding-bottom:2px;margin-bottom:2.5rem;transition:color .3s;display:block;}
+.contact-email:hover{color:#c4b5fd;}
+.socials{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+
+/* ── FOOTER ── */
+footer{padding:1.5rem 3.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+footer p{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--muted);}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;}
+.rv.vs{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
+
+@keyframes fU{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fI{from{opacity:0;}to{opacity:1;}}
+
+@media(max-width:1000px){.hero{grid-template-columns:1fr;padding-top:7rem;}.kb-side{display:none;}}
+@media(max-width:700px){
+  nav{padding:1rem 1.5rem;}nav.sc{padding:.8rem 1.5rem;}
+  .hero,.section,footer{padding-left:1.5rem;padding-right:1.5rem;}
+  .exp-item{grid-template-columns:1fr;}
+  .exp-item::before,.exp-item::after{display:none;}
+  .exp-meta{padding-right:0;}
+  footer{flex-direction:column;gap:.4rem;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo"><span class="logo-dot"></span>DGC_</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experiencia</a></li>
+    <li><a href="#projects">Proyectos</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="htxt">
+    <div class="badge"><span class="badge-dot"></span>Disponible · Chiapas, México</div>
+    <h1 class="hname">
+      Diego
+      <span class="n2">González</span>
+      <span class="n3">Carpio</span>
+    </h1>
+    <p class="htitle">Ingeniero en Desarrollo y Tecnologías de Software</p>
+    <p class="hsub">Construyo sistemas web y móviles orientados a la eficiencia. Experiencia real en Laravel, Flutter y Python. Actualmente ampliando mi stack con JS, React y Node.</p>
+    <div class="hbtns">
+      <a href="#projects" class="btn btn-p">Ver proyectos →</a>
+      <a href="https://github.com/Trickster7u7" target="_blank" class="btn btn-g">GitHub ↗</a>
+      <a href="#contact" class="btn btn-g">Contacto</a>
+    </div>
+  </div>
+
+  <div class="kb-side">
+    <div class="kb-info">
+      <div class="kb-name" id="kbn">— Tech Stack —</div>
+      <div class="kb-sub" id="kbs">Hover sobre las teclas</div>
+      <div class="kb-bar"><div class="kb-fill" id="kbf"></div></div>
+    </div>
+    <div class="kb-scene">
+      <div class="keyboard">
+        <!-- Row 1 -->
+        <div class="kb-row">
+          <div class="key" style="--kc:#777bb4;animation-delay:.1s" data-name="PHP" data-sub="Backend · experiencia real" data-pct="75" data-color="#777bb4">
+            <div class="key-cap"><div class="key-abbr">PHP</div><div class="key-lbl">PHP 8</div></div>
+            <div class="key-side"></div><div class="key-side-r"></div>
+          </div>
+          <div class="key" style="--kc:#ff2d20;animation-delay:.15s" data-name="Laravel" data-sub="Framework PHP · sólido" data-pct="72" data-color="#ff2d20">
+            <div class="key-cap"><div class="key-abbr">Lv</div><div class="key-lbl">Laravel</div></div>
+            <div class="key-side"></div><div class="key-side-r"></div>
+          </div>
+          <div class="key" style="--kc:#3b82f6;animation-delay:.2s" data-name="Python" data-sub="Scripting & automatización" data-pct="78" data-color="#3b82f6">
+            <div class="key-cap"><div class="key-abbr">Py</div><div class="key-lbl">Python</div></div>
+            <div class="key-side"></div><div class="key-side-r"></div>
+          </div>
+          <div class="key" style="--kc:#54c5f8;animation-delay:.25s" data-name="Dart & Flutter" data-sub="Apps móviles · experiencia real" data-pct="68" data-color="#54c5f8">
+            <div class="key-cap"><div class="key-abbr">Fl</div><div class="key-lbl">Flutter</div></div>
+            <div class="key-side"></div><div class="key-side-r"></div>
+          </div>
+          <div class="key" style="--kc:#00758f;animation-delay:.3s" data-name="MySQL" data-sub="Base de datos relacional" data-pct="70" data-color="#00758f">
+            <div class="key-cap"><div class="key-abbr">SQL</div><div class="key-lbl">MySQL</div></div>
+            <div class="key-side"></div><div class="key-side-r"></div>
+          </div>
+        </div>
+        <!-- Row 2 -->
+        <div class="kb-row kb-row-2">
+          <div class="key" style="--kc:#facc15;animation-delay:.2s" data-name="JavaScript" data-sub="Aprendiendo · activo" data-pct="50" data-color="#facc15">
+            <div class="key-cap"><div class="key-abbr">JS</div><div class="key-lbl">JavaScript</div></div>
+            <div class="key-side"></div><div class="key-side-r"></div>
+          </div>
+          <div class="key" style="--kc:#22d3ee;animation-delay:.25s" data-name="React.js" data-sub="Aprendiendo · en progreso" data-pct="40" data-color="#22d3ee">
+            <div class="key-cap"><div class="key-abbr">Re</div><div class="key-lbl">React</div></div>
+            <div class="key-side"></div><div class="key-side-r"></div>
+          </div>
+          <div class="key" style="--kc:#4ade80;animation-delay:.3s" data-name="Node.js" data-sub="Aprendiendo · en progreso" data-pct="38" data-color="#4ade80">
+            <div class="key-cap"><div class="key-abbr">No</div><div class="key-lbl">Node.js</div></div>
+            <div class="key-side"></div><div class="key-side-r"></div>
+          </div>
+          <div class="key" style="--kc:#c084fc;animation-delay:.35s" data-name="Odoo ERP" data-sub="Migración & configuración" data-pct="55" data-color="#c084fc">
+            <div class="key-cap"><div class="key-abbr">Oo</div><div class="key-lbl">Odoo</div></div>
+            <div class="key-side"></div><div class="key-side-r"></div>
+          </div>
+          <div class="key" style="--kc:#fb923c;animation-delay:.4s" data-name="Git & GitHub" data-sub="Control de versiones" data-pct="72" data-color="#fb923c">
+            <div class="key-cap"><div class="key-abbr">Git</div><div class="key-lbl">GitHub</div></div>
+            <div class="key-side"></div><div class="key-side-r"></div>
+          </div>
+        </div>
+        <!-- Row 3 -->
+        <div class="kb-row kb-row-3">
+          <div class="key" style="--kc:#f97316;animation-delay:.3s" data-name="HTML5 & CSS3" data-sub="Markup y estilos" data-pct="75" data-color="#f97316">
+            <div class="key-cap"><div class="key-abbr">HT</div><div class="key-lbl">HTML/CSS</div></div>
+            <div class="key-side"></div><div class="key-side-r"></div>
+          </div>
+          <div class="key" style="--kc:#60a5fa;animation-delay:.35s" data-name="VS Code" data-sub="Editor principal" data-pct="90" data-color="#60a5fa">
+            <div class="key-cap"><div class="key-abbr">VS</div><div class="key-lbl">VSCode</div></div>
+            <div class="key-side"></div><div class="key-side-r"></div>
+          </div>
+          <div class="key med" style="--kc:#6366f1;animation-delay:.4s" data-name="Bash & CLI" data-sub="Terminal · cómodo" data-pct="65" data-color="#6366f1">
+            <div class="key-cap"><div class="key-abbr">&gt;_</div><div class="key-lbl">Bash</div></div>
+            <div class="key-side"></div><div class="key-side-r"></div>
+          </div>
+          <div class="key wide" style="--kc:#3a3a5a;animation-delay:.45s" data-name="UNACH 2021–2025" data-sub="Ing. en Desarrollo y Tecnologías de Software" data-pct="0" data-color="#9b87ff">
+            <div class="key-cap"><div class="key-abbr">SPACE</div></div>
+            <div class="key-side"></div><div class="key-side-r"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="s-hdr rv">
+    <span class="s-num">01</span>
+    <h2 class="s-title">Experiencia</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item rv d1">
+      <div class="exp-meta">
+        <div class="exp-period">2024</div>
+        <div class="exp-company">Tribunal Administrativo del Poder Judicial</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Desarrollador Web & Soporte Técnico</div>
+        <p class="exp-desc">Diseñé y desarrollé un sistema interno de gestión de tickets (Help Desk) con Laravel y PHP, mejorando el seguimiento de incidencias administrativas. Automaticé procesos internos que redujeron tiempos de respuesta y brindé soporte técnico a usuarios de la institución.</p>
+        <div class="exp-tags">
+          <span class="etag">Laravel</span><span class="etag">PHP</span><span class="etag">MySQL</span><span class="etag">HTML/CSS</span><span class="etag">Git</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item rv d2">
+      <div class="exp-meta">
+        <div class="exp-period">2023</div>
+        <div class="exp-company">MW Consultores</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Desarrollador Móvil · Prácticas Profesionales</div>
+        <p class="exp-desc">Desarrollé una aplicación móvil en Flutter para la gestión y seguimiento de solicitudes de una universidad. Implementé mejoras en experiencia de usuario (UX/UI) y colaboré con el equipo técnico en pruebas y mejora continua del sistema.</p>
+        <div class="exp-tags">
+          <span class="etag">Flutter</span><span class="etag">Dart</span><span class="etag">UX/UI</span><span class="etag">QA</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item rv d3">
+      <div class="exp-meta">
+        <div class="exp-period">2022</div>
+        <div class="exp-company">WaterWaysBaja</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Apoyo en Migración Tecnológica</div>
+        <p class="exp-desc">Participé en la migración tecnológica de la empresa hacia la plataforma Odoo ERP. Configuré y di soporte al sistema, adaptando los procesos internos a las nuevas herramientas tecnológicas y capacitando al equipo en el uso de la plataforma.</p>
+        <div class="exp-tags">
+          <span class="etag">Odoo</span><span class="etag">ERP</span><span class="etag">Soporte Técnico</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects" style="padding-top:0">
+  <div class="s-hdr rv">
+    <span class="s-num">02</span>
+    <h2 class="s-title">Proyectos</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="projs">
+
+    <!-- Help Desk -->
+    <div class="proj rv d1">
+      <div class="proj-img" style="background:linear-gradient(135deg,#1a0a0a,#2d0606);">
+        <svg width="180" height="110" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="12" width="150" height="86" rx="6" fill="rgba(255,45,20,0.06)" stroke="rgba(255,45,20,0.2)" stroke-width="1"/>
+          <rect x="15" y="12" width="150" height="22" rx="6" fill="rgba(255,45,20,0.12)"/>
+          <rect x="15" y="28" width="150" height="6" fill="rgba(255,45,20,0.12)"/>
+          <circle cx="27" cy="23" r="4" fill="rgba(255,80,60,0.6)"/>
+          <circle cx="40" cy="23" r="4" fill="rgba(255,180,0,0.4)"/>
+          <circle cx="53" cy="23" r="4" fill="rgba(60,200,80,0.4)"/>
+          <!-- ticket rows -->
+          <rect x="25" y="42" width="130" height="12" rx="3" fill="rgba(255,45,20,0.08)" stroke="rgba(255,45,20,0.15)" stroke-width="1"/>
+          <rect x="28" y="45.5" width="5" height="5" rx="1" fill="rgba(255,45,20,0.5)"/>
+          <rect x="38" y="47" width="60" height="2" rx="1" fill="rgba(255,255,255,0.15)"/>
+          <rect x="130" y="46" width="20" height="4" rx="2" fill="rgba(255,45,20,0.3)"/>
+          <rect x="25" y="58" width="130" height="12" rx="3" fill="rgba(255,45,20,0.05)" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <rect x="28" y="61.5" width="5" height="5" rx="1" fill="rgba(100,100,255,0.4)"/>
+          <rect x="38" y="63" width="45" height="2" rx="1" fill="rgba(255,255,255,0.1)"/>
+          <rect x="130" y="62" width="20" height="4" rx="2" fill="rgba(100,100,255,0.25)"/>
+          <rect x="25" y="74" width="130" height="12" rx="3" fill="rgba(255,45,20,0.05)" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <rect x="28" y="77.5" width="5" height="5" rx="1" fill="rgba(74,222,128,0.4)"/>
+          <rect x="38" y="79" width="70" height="2" rx="1" fill="rgba(255,255,255,0.1)"/>
+          <rect x="130" y="78" width="20" height="4" rx="2" fill="rgba(74,222,128,0.25)"/>
+          <!-- L logo -->
+          <text x="152" y="22" font-family="monospace" font-size="9" fill="rgba(255,45,20,0.6)" font-weight="bold">L</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-num">// 001 · Laravel / PHP</div>
+        <h3 class="proj-title">Portal de Tickets (Help Desk)</h3>
+        <p class="proj-desc">Sistema interno de gestión de incidencias para el Tribunal Administrativo del Poder Judicial. Gestión de tickets, seguimiento de estados, automatización de notificaciones y panel de administración.</p>
+        <div class="proj-tags">
+          <span class="ptag">Laravel</span><span class="ptag">PHP</span><span class="ptag">MySQL</span><span class="ptag">Blade</span><span class="ptag">Bootstrap</span>
+        </div>
+        <a href="https://github.com/Trickster7u7/help_desk" target="_blank" class="proj-link">GitHub <span>↗</span></a>
+      </div>
+    </div>
+
+    <!-- App Móvil Flutter -->
+    <div class="proj rv d2">
+      <div class="proj-img" style="background:linear-gradient(135deg,#050e1a,#071a2e);">
+        <svg width="180" height="110" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- phone frame -->
+          <rect x="60" y="8" width="60" height="94" rx="10" fill="rgba(84,197,248,0.05)" stroke="rgba(84,197,248,0.25)" stroke-width="1.5"/>
+          <rect x="63" y="14" width="54" height="82" rx="7" fill="rgba(84,197,248,0.04)"/>
+          <!-- status bar -->
+          <rect x="66" y="17" width="48" height="6" rx="2" fill="rgba(84,197,248,0.1)"/>
+          <!-- app header -->
+          <rect x="66" y="26" width="48" height="14" rx="3" fill="rgba(84,197,248,0.15)"/>
+          <rect x="69" y="30" width="28" height="2.5" rx="1" fill="rgba(255,255,255,0.3)"/>
+          <!-- cards -->
+          <rect x="66" y="44" width="48" height="14" rx="3" fill="rgba(84,197,248,0.08)" stroke="rgba(84,197,248,0.12)" stroke-width="1"/>
+          <circle cx="73" cy="51" r="4" fill="rgba(84,197,248,0.3)"/>
+          <rect x="80" y="48" width="24" height="2" rx="1" fill="rgba(255,255,255,0.15)"/>
+          <rect x="80" y="52" width="16" height="2" rx="1" fill="rgba(255,255,255,0.08)"/>
+          <rect x="66" y="61" width="48" height="14" rx="3" fill="rgba(84,197,248,0.06)" stroke="rgba(84,197,248,0.1)" stroke-width="1"/>
+          <circle cx="73" cy="68" r="4" fill="rgba(74,222,128,0.3)"/>
+          <rect x="80" y="65" width="30" height="2" rx="1" fill="rgba(255,255,255,0.12)"/>
+          <rect x="80" y="69" width="20" height="2" rx="1" fill="rgba(255,255,255,0.06)"/>
+          <!-- bottom nav -->
+          <rect x="66" y="79" width="48" height="12" rx="3" fill="rgba(84,197,248,0.1)"/>
+          <circle cx="78" cy="85" r="3" fill="rgba(84,197,248,0.5)"/>
+          <circle cx="90" cy="85" r="3" fill="rgba(255,255,255,0.15)"/>
+          <circle cx="102" cy="85" r="3" fill="rgba(255,255,255,0.15)"/>
+          <!-- Flutter F -->
+          <text x="15" y="60" font-family="monospace" font-size="22" fill="rgba(84,197,248,0.2)" font-weight="bold">F</text>
+          <text x="138" y="60" font-family="monospace" font-size="22" fill="rgba(84,197,248,0.12)" font-weight="bold">F</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-num">// 002 · Flutter / Dart</div>
+        <h3 class="proj-title">App Móvil — Call Center</h3>
+        <p class="proj-desc">Aplicación móvil para MW Consultores orientada a la gestión de solicitudes universitarias. Seguimiento de tickets, historial de llamadas, mejoras de UX/UI y flujos de usuario optimizados.</p>
+        <div class="proj-tags">
+          <span class="ptag">Flutter</span><span class="ptag">Dart</span><span class="ptag">UX/UI</span><span class="ptag">REST API</span>
+        </div>
+        <a href="https://github.com/dovmikesoul/appmwcallcenter" target="_blank" class="proj-link">GitHub <span>↗</span></a>
+      </div>
+    </div>
+
+    <!-- Facturas Python -->
+    <div class="proj rv d3">
+      <div class="proj-img" style="background:linear-gradient(135deg,#080d05,#0f1a06);">
+        <svg width="180" height="110" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- XML document -->
+          <rect x="35" y="10" width="70" height="88" rx="5" fill="rgba(59,130,246,0.05)" stroke="rgba(59,130,246,0.2)" stroke-width="1"/>
+          <rect x="35" y="10" width="70" height="14" rx="5" fill="rgba(59,130,246,0.1)"/>
+          <rect x="35" y="19" width="70" height="5" fill="rgba(59,130,246,0.1)"/>
+          <!-- xml lines -->
+          <rect x="42" y="28" width="55" height="2" rx="1" fill="rgba(59,130,246,0.3)"/>
+          <rect x="46" y="33" width="40" height="2" rx="1" fill="rgba(255,255,255,0.1)"/>
+          <rect x="46" y="38" width="50" height="2" rx="1" fill="rgba(74,222,128,0.2)"/>
+          <rect x="46" y="43" width="35" height="2" rx="1" fill="rgba(255,255,255,0.1)"/>
+          <rect x="42" y="48" width="45" height="2" rx="1" fill="rgba(59,130,246,0.2)"/>
+          <rect x="46" y="53" width="52" height="2" rx="1" fill="rgba(255,255,255,0.08)"/>
+          <rect x="46" y="58" width="38" height="2" rx="1" fill="rgba(74,222,128,0.15)"/>
+          <rect x="42" y="63" width="48" height="2" rx="1" fill="rgba(59,130,246,0.15)"/>
+          <!-- arrow -->
+          <text x="110" y="60" font-family="monospace" font-size="14" fill="rgba(59,130,246,0.4)">→</text>
+          <!-- report box -->
+          <rect x="125" y="30" width="40" height="50" rx="5" fill="rgba(74,222,128,0.06)" stroke="rgba(74,222,128,0.2)" stroke-width="1"/>
+          <rect x="129" y="35" width="32" height="6" rx="2" fill="rgba(74,222,128,0.15)"/>
+          <rect x="129" y="44" width="20" height="2" rx="1" fill="rgba(255,255,255,0.1)"/>
+          <rect x="129" y="48" width="28" height="2" rx="1" fill="rgba(255,255,255,0.08)"/>
+          <rect x="129" y="52" width="24" height="2" rx="1" fill="rgba(255,255,255,0.08)"/>
+          <rect x="129" y="56" width="30" height="2" rx="1" fill="rgba(255,255,255,0.06)"/>
+          <text x="38" y="20" font-family="monospace" font-size="6" fill="rgba(59,130,246,0.5)">XML</text>
+          <!-- Py badge -->
+          <text x="10" y="58" font-family="monospace" font-size="18" fill="rgba(59,130,246,0.15)" font-weight="bold">Py</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-num">// 003 · Python</div>
+        <h3 class="proj-title">Lector Automático de Facturas XML</h3>
+        <p class="proj-desc">Herramienta en Python que lee, procesa y desglosa facturas XML del SAT (CFDI). Extrae automáticamente conceptos, montos, impuestos y datos del emisor/receptor para restaurantes y negocios.</p>
+        <div class="proj-tags">
+          <span class="ptag">Python</span><span class="ptag">XML</span><span class="ptag">SAT/CFDI</span><span class="ptag">Pandas</span>
+        </div>
+        <a href="https://github.com/TricksterTuT/FacturasFactsRestaurantes" target="_blank" class="proj-link">GitHub <span>↗</span></a>
+      </div>
+    </div>
+
+    <!-- Odoo -->
+    <div class="proj rv d4">
+      <div class="proj-img" style="background:linear-gradient(135deg,#0d0a18,#15103a);">
+        <svg width="180" height="110" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- ERP modules grid -->
+          <rect x="20" y="15" width="40" height="36" rx="5" fill="rgba(192,132,252,0.08)" stroke="rgba(192,132,252,0.2)" stroke-width="1"/>
+          <rect x="24" y="20" width="32" height="8" rx="2" fill="rgba(192,132,252,0.15)"/>
+          <rect x="24" y="31" width="20" height="2" rx="1" fill="rgba(255,255,255,0.12)"/>
+          <rect x="24" y="35" width="28" height="2" rx="1" fill="rgba(255,255,255,0.08)"/>
+          <rect x="24" y="39" width="16" height="2" rx="1" fill="rgba(192,132,252,0.2)"/>
+          <text x="26" y="27" font-family="monospace" font-size="6" fill="rgba(192,132,252,0.7)">VENTAS</text>
+
+          <rect x="70" y="15" width="40" height="36" rx="5" fill="rgba(192,132,252,0.06)" stroke="rgba(192,132,252,0.15)" stroke-width="1"/>
+          <rect x="74" y="20" width="32" height="8" rx="2" fill="rgba(192,132,252,0.1)"/>
+          <rect x="74" y="31" width="24" height="2" rx="1" fill="rgba(255,255,255,0.1)"/>
+          <rect x="74" y="35" width="18" height="2" rx="1" fill="rgba(255,255,255,0.07)"/>
+          <rect x="74" y="39" width="28" height="2" rx="1" fill="rgba(192,132,252,0.15)"/>
+          <text x="76" y="27" font-family="monospace" font-size="6" fill="rgba(192,132,252,0.5)">COMPRAS</text>
+
+          <rect x="120" y="15" width="40" height="36" rx="5" fill="rgba(192,132,252,0.05)" stroke="rgba(192,132,252,0.12)" stroke-width="1"/>
+          <rect x="124" y="20" width="32" height="8" rx="2" fill="rgba(192,132,252,0.08)"/>
+          <rect x="124" y="31" width="22" height="2" rx="1" fill="rgba(255,255,255,0.08)"/>
+          <rect x="124" y="35" width="30" height="2" rx="1" fill="rgba(255,255,255,0.06)"/>
+          <text x="126" y="27" font-family="monospace" font-size="6" fill="rgba(192,132,252,0.4)">INVENTARIO</text>
+
+          <!-- connections -->
+          <line x1="60" y1="33" x2="70" y2="33" stroke="rgba(192,132,252,0.3)" stroke-width="1" stroke-dasharray="3,2"/>
+          <line x1="110" y1="33" x2="120" y2="33" stroke="rgba(192,132,252,0.2)" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- bottom bar -->
+          <rect x="20" y="58" width="140" height="36" rx="5" fill="rgba(192,132,252,0.04)" stroke="rgba(192,132,252,0.1)" stroke-width="1"/>
+          <rect x="24" y="63" width="60" height="6" rx="2" fill="rgba(192,132,252,0.1)"/>
+          <text x="26" y="68" font-family="monospace" font-size="6" fill="rgba(192,132,252,0.5)">ODOO ERP · MIGRACIÓN</text>
+          <rect x="24" y="73" width="100" height="2" rx="1" fill="rgba(255,255,255,0.07)"/>
+          <rect x="24" y="78" width="80" height="2" rx="1" fill="rgba(255,255,255,0.05)"/>
+          <rect x="24" y="83" width="120" height="2" rx="1" fill="rgba(192,132,252,0.08)"/>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-num">// 004 · Odoo ERP</div>
+        <h3 class="proj-title">Migración Tecnológica a Odoo</h3>
+        <p class="proj-desc">Participación en proceso de migración hacia la plataforma Odoo en WaterWaysBaja. Configuración de módulos, adaptación de procesos internos (ventas, compras, inventario) y capacitación al equipo.</p>
+        <div class="proj-tags">
+          <span class="ptag">Odoo</span><span class="ptag">ERP</span><span class="ptag">Python</span><span class="ptag">PostgreSQL</span>
+        </div>
+        <a href="#" class="proj-link">Proyecto privado</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact" style="padding-top:0">
+  <div class="s-hdr rv">
+    <span class="s-num">03</span>
+    <h2 class="s-title">Contacto</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="contact-box rv">
+    <h3>¿Trabajamos juntos?</h3>
+    <p>Disponible para proyectos freelance, prácticas o empleo. Con experiencia real y muchas ganas de seguir creciendo.</p>
+    <a href="mailto:di1go2ca3@gmail.com" class="contact-email">di1go2ca3@gmail.com</a>
+    <div class="socials">
+      <a href="https://github.com/Trickster7u7" target="_blank" class="btn btn-g">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a href="tel:5667753161" class="btn btn-g">📱 566 775 3161</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Diego González Carpio · UNACH 2025</p>
+  <p>Hecho con <span style="color:var(--purple)">❤</span> y código</p>
+</footer>
+
+<script>
+// cursor
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function loop(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;cur.style.left=mx+'px';cur.style.top=my+'px';curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop);})();
+
+// nav
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',scrollY>60));
+
+// reveal
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vs');}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// keyboard
+const kbn=document.getElementById('kbn'),kbs=document.getElementById('kbs'),kbf=document.getElementById('kbf');
+document.querySelectorAll('.key').forEach(k=>{
+  k.addEventListener('mouseenter',()=>{
+    const n=k.dataset.name||'',s=k.dataset.sub||'',p=parseInt(k.dataset.pct||0),c=k.dataset.color||'#9b87ff';
+    kbn.textContent=n;kbn.style.color=c;
+    kbf.style.width=(p>0?p:0)+'%';kbf.style.background=c;
+    kbs.textContent=p>0?s+' · '+p+'%':s;
+  });
+  k.addEventListener('mouseleave',()=>{
+    kbn.textContent='— Tech Stack —';kbn.style.color='';
+    kbs.textContent='Hover sobre las teclas';kbf.style.width='0';
+  });
+});
+</script>
+</body>
+</html>
